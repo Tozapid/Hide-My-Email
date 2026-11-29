@@ -6,8 +6,11 @@ resource "aws_cloudwatch_log_group" "relay" {
 }
 
 locals {
-  # The Python of the function; the layer is built for the same one.
-  python = "3.14"
+  # The Python of the functions; the layer is built for the same one. Its
+  # imports are lazy (PEP 810): a module loads when first used, so a cold
+  # start skips the modules a request does not need.
+  python              = "3.15"
+  python_lazy_imports = "all"
 }
 
 # The code: the function and its OpenPGP module, the tests stay out. Content
@@ -81,6 +84,7 @@ resource "aws_lambda_function" "relay" {
 
   environment {
     variables = {
+      PYTHON_LAZY_IMPORTS = local.python_lazy_imports
       # The demo only: what arm_reset needs to start the timer of the reset.
       RESET_SCHEDULE_NAME    = local.reset ? local.reset_schedule_name : ""
       RESET_DELAY_HOURS      = tostring(var.reset_delay_hours)

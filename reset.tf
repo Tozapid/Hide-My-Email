@@ -128,7 +128,7 @@ resource "aws_lambda_function" "reset" {
 
   function_name = "${local.name}-reset"
   role          = aws_iam_role.reset[0].arn
-  runtime       = "python3.14"
+  runtime       = "python${local.python}"
   architectures = ["arm64"]
   handler       = "reset.handler"
   memory_size   = 256
@@ -139,6 +139,7 @@ resource "aws_lambda_function" "reset" {
 
   environment {
     variables = {
+      PYTHON_LAZY_IMPORTS     = local.python_lazy_imports
       DOMAIN                  = local.alias_domains[0]
       DOMAINS                 = join(",", local.alias_domains)
       FORWARD_TO              = var.forward_to
