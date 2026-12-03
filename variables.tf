@@ -114,11 +114,11 @@ variable "pgp_enabled" {
 variable "access_logs_bucket" {
   type        = string
   default     = ""
-  description = "Bucket that the standard logs (v2) of the distributions of the page go to, under cloudfront/<name>/ (the demo) or cloudfront/<name>-<domain with dashes>/, such as the logs_bucket of an overview of the account (Tozapid/account-serverless-aws). Its policy has to let delivery.logs.amazonaws.com write there. Empty: no access logs."
+  description = "Bucket that the standard logs (v2) of the distributions of the page go to, under cloudfront/<name>/ (the demo) or cloudfront/<name>-<domain with dashes>/, such as the logs_bucket of an overview of the account (Tozapid/terraform-aws-account-serverless). Its policy has to let delivery.logs.amazonaws.com write there. Empty: no access logs."
 }
 
 variable "releases_repository" {
   type        = string
-  default     = "Tozapid/Hide-My-Email"
+  default     = "Tozapid/terraform-aws-hide-my-email"
   description = "GitHub repository (owner/name) whose releases the settings compare the version of the site with. Empty turns the check off."
 }
