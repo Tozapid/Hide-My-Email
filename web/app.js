@@ -31,7 +31,7 @@
   const RELAY_RE = /^(r-[a-z0-9]+|[a-z0-9_]+_[a-z2-7]{12})(@\S*)?$/i;
   const ISSUER = "Hide My Email";
   // The open source project of this page, linked from the sign-in page.
-  const REPOSITORY = "https://github.com/Tozapid/Hide-My-Email";
+  const REPOSITORY = "https://github.com/Tozapid/terraform-aws-hide-my-email";
   // The language is the Cognito attribute "locale" of the user; the browser
   // keeps a copy so that the sign-in page speaks it too.
   const LANGUAGE_KEY = "hide-my-email-language";

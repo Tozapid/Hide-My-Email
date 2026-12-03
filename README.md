@@ -171,11 +171,12 @@ A reply code is 12 characters of a SHA-256 of "alias + sender", so one sender al
 
 ## Use the module
 
-The root of this repository is the module. It makes no providers: the caller passes `aws` (the region of everything but CloudFront, one where SES receives mail, such as `eu-central-1`) and `aws.global` (`us-east-1`, CloudFront and its certificates). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z`; a relay takes a newer version by a newer `ref`, and Settings → Version shows the version of the module and the releases after it.
+The root of this repository is the module, published in the Terraform Registry as [`Tozapid/hide-my-email/aws`](https://registry.terraform.io/modules/Tozapid/hide-my-email/aws). It makes no providers: the caller passes `aws` (the region of everything but CloudFront, one where SES receives mail, such as `eu-central-1`) and `aws.global` (`us-east-1`, CloudFront and its certificates). Every release of [`CHANGELOG.md`](CHANGELOG.md) is a tag `vX.Y.Z` and that version (`X.Y.Z`) of the module in the Registry; a relay takes a newer version by a newer `version`, and Settings → Version shows the version of the module and the releases after it.
 
 ```hcl
 module "hide" {
-  source = "git::https://github.com/Tozapid/Hide-My-Email.git?ref=v1.11.1"
+  source  = "Tozapid/hide-my-email/aws"
+  version = "1.11.2"
 
   providers = {
     aws        = aws
@@ -212,7 +213,7 @@ module "hide" {
 | `demo`, `demo_domain` | `false`, `hide.example.com` | Public demo: the sign-in published and filled in, password change and two-factor authentication hidden; the domain the aliases show without `domains` |
 | `reset_delay_hours` | `0` | Hours after the first change that the demo is reset (`6` there); `0`: no reset |
 | `access_logs_bucket` | `""` | Bucket of the access logs (see [Access logs](#access-logs)) |
-| `releases_repository` | `Tozapid/Hide-My-Email` | The releases Settings → Version compares with |
+| `releases_repository` | `Tozapid/terraform-aws-hide-my-email` | The releases Settings → Version compares with |
 
 The zips of the function and its layer are built at plan time in `.build/` of the root module, not of the module: a CI that carries what a plan makes to its apply leaves `.terraform/`, where a module fetched from git lives, behind. The runner needs `python3` and access to PyPI for the layer.
 
@@ -288,7 +289,7 @@ Every entry of [`CHANGELOG.md`](CHANGELOG.md) starts with its version, optionall
 cd demo
 terraform init \
   -backend-config="bucket=<state bucket>" \
-  -backend-config="key=Hide-My-Email/terraform.tfstate" \
+  -backend-config="key=terraform-aws-hide-my-email/terraform.tfstate" \
   -backend-config="region=eu-central-1"
 terraform apply
 ```
@@ -374,7 +375,7 @@ Nothing runs between messages and page views, and most services stay within the 
 
 Off by default. With `access_logs_bucket` set (the repository variable `ACCESS_LOGS_BUCKET` in CI), `access-logs.tf` turns on the standard logs (v2) of CloudFront: CloudWatch delivers a gzipped JSON line per request from `us-east-1` to `cloudfront/<name>/<yyyy>/<MM>/<dd>/` of that bucket (the demo; with domains, `<name>-<domain with dashes>` for each one's distribution), at no charge for the delivery to S3. A line holds the date and time, the address and country of the viewer, the method, path, status, bytes, time taken, referrer, user agent, cache result and host.
 
-The bucket is yours, in the same account: its policy has to let `delivery.logs.amazonaws.com` put objects under `cloudfront/` (and read the bucket ACL), conditioned on the account. [account-serverless-aws](https://github.com/Tozapid/account-serverless-aws) reads such a bucket and shows the traffic of each site.
+The bucket is yours, in the same account: its policy has to let `delivery.logs.amazonaws.com` put objects under `cloudfront/` (and read the bucket ACL), conditioned on the account. [terraform-aws-account-serverless](https://github.com/Tozapid/terraform-aws-account-serverless) reads such a bucket and shows the traffic of each site.
 
 ## Access and security
 

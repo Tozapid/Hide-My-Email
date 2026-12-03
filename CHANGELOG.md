@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.11.2
+
+### Changed
+
+- The module is in the Terraform Registry as `Tozapid/hide-my-email/aws`, and the repository is renamed to `terraform-aws-hide-my-email`, the name the Registry takes. A site takes the module as `source = "Tozapid/hide-my-email/aws"` with `version = "X.Y.Z"` instead of `git::…?ref=vX.Y.Z`; the old address of the repository still redirects, so a site on a git source keeps working.
+- `releases_repository` defaults to `Tozapid/terraform-aws-hide-my-email`, and the link to the source on the page goes there.
+
 ## v1.11.1
 
 ### Fixed

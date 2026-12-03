@@ -1,6 +1,6 @@
 # Production: your own domains, mail received and sent, no public sign-in and
-# no reset. Pin the module to a release tag; a newer release is a change of
-# ref.
+# no reset. Pin the module to a release; a newer release is a change of
+# version.
 terraform {
   required_version = ">= 1.10.0"
 
@@ -29,7 +29,8 @@ provider "aws" {
 }
 
 module "hide" {
-  source = "git::https://github.com/Tozapid/Hide-My-Email.git?ref=v1.11.1"
+  source  = "Tozapid/hide-my-email/aws"
+  version = "1.11.2"
 
   providers = {
     aws        = aws
